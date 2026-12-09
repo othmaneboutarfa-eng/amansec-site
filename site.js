@@ -101,4 +101,18 @@ const formEl=document.getElementById("form"); if (formEl) formEl.addEventListene
   try { window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande de démo AmanSec · " + v("org"))}&body=${encodeURIComponent(body)}`; } catch (err) {}
   document.getElementById("formNote").textContent = "Si votre messagerie ne s'est pas ouverte, écrivez-nous directement à " + CONTACT_EMAIL + " en indiquant votre organisation et votre besoin.";
 });
+
+/* single screenshot (platform page) */
+document.querySelectorAll(".viewport[data-screen]").forEach(vp => {
+  const sc = vp.querySelector(".scaler"); sc.innerHTML = screens[vp.dataset.screen]();
+  const f = () => { const k = vp.clientWidth / 1440; sc.style.transform = `scale(${k})`; vp.style.height = Math.round(Math.min(600, 760 * k)) + "px"; };
+  new ResizeObserver(f).observe(vp); f();
+});
+/* solutions menu */
+document.querySelectorAll(".dd").forEach(dd => {
+  const b = dd.querySelector(".ddb");
+  b.addEventListener("click", e => { e.stopPropagation(); const o = dd.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
+  dd.addEventListener("keydown", e => { if (e.key === "Escape") { dd.classList.remove("open"); b.setAttribute("aria-expanded", "false"); b.focus(); } });
+});
+document.addEventListener("click", () => document.querySelectorAll(".dd.open").forEach(d => { d.classList.remove("open"); d.querySelector(".ddb").setAttribute("aria-expanded", "false"); }));
 }
