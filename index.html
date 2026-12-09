@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amane · Conformité DNSSI et loi 05-20 pour les organisations marocaines</title>
+<meta name="claude:search" content="Site vitrine d'Amane, une plateforme de conformité cybersécurité pour les organisations marocaines : DNSSI, loi 05-20, ISO 27001 et EBIOS RM. Page d'accueil sombre et verte avec aperçu du produit en quatre écrans, offres et formulaire de demande de démo. Landing page SaaS B2B de type GRC.">
+<meta name="description" content="Amane évalue votre maturité DNSSI et loi 05-20, transforme chaque écart en action suivie et produit des rapports prêts pour l'audit. Installé chez vous ou chez un hébergeur qualifié au Maroc.">
+<meta property="og:title" content="Amane · La conformité DNSSI et loi 05-20, enfin pilotée">
+<meta property="og:description" content="Évaluation guidée, plan d'actions et rapports prêts pour l'audit. Vos données restent au Maroc.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1B2C;--muted:#5A6778;--soft:#3D4A5C;--line:#E1E5EB;--bg:#F4F5F7;--green:#0F6E61;--green-d:#0A5249;--green-l:#E7F3F1;--amber:#B7791F;--red:#A3401F}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;margin:0;font-weight:600}
+a{color:var(--green)}a:hover{color:var(--green-d)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--green);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--green-d);color:#fff}
+.btn.ghost{background:transparent;border:1px solid #3A4A60;color:#fff}
+.eyebrow{font-size:13px;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:.8px}
+.section{padding:80px 0}
+.section h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card p,.feat p{margin:0;font-size:15px;line-height:1.6;color:var(--soft)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* header */
+.top{background:var(--ink);color:#fff}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:14.5px}
+.links a{color:#C9D2DE;text-decoration:none}.links a:hover{color:#fff}
+.links .btn{min-height:42px;padding:0 16px;font-size:14.5px;color:#fff}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding:48px 24px 88px}
+.hero h1{font-size:clamp(36px,5vw,54px);line-height:1.06}
+.pill{align-self:flex-start;padding:6px 12px;border:1px solid #3A4A60;border-radius:999px;font-size:13px;color:#C9D2DE}
+/* tour */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #C9D0DA;background:#fff;color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.frame{border:1px solid #D9DEE5;border-radius:14px;overflow:hidden;background:var(--bg)}
+.bar{height:36px;background:#E9ECF0;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #D9DEE5}
+.dot{width:11px;height:11px;border-radius:50%;background:#C9D0DA}
+.url{margin-left:12px;padding:3px 12px;border-radius:6px;background:#fff;font-size:12px;color:var(--muted)}
+.viewport{position:relative;overflow:hidden;height:600px}
+.viewport::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(244,245,247,0),var(--bg))}
+.scaler{width:1440px;transform-origin:top left;pointer-events:none;user-select:none}
+/* app screen styles (used only inside the tour) */
+.app{display:flex;min-height:1000px;background:var(--bg);font-size:14px}
+.sb{width:248px;flex:none;background:var(--ink);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:26px}
+.sb .client{display:flex;flex-direction:column;gap:3px;padding:12px;border:1px solid #2A3A50;border-radius:12px}
+.sb .client small{font-size:11.5px;color:#9AA8BA;text-transform:uppercase;letter-spacing:.6px}
+.sb .item{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#C9D2DE;font-size:14.5px}
+.sb .item.on{background:var(--green);color:#fff;font-weight:600}
+.am{flex:1;padding:32px 40px;display:flex;flex-direction:column;gap:22px}
+.am h3{font-size:28px}
+.am .sub{font-size:14px;color:var(--muted);margin:4px 0 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{display:block;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:600;margin:4px 0}
+.row2{display:flex;gap:16px;align-items:flex-start}
+.brow{display:grid;grid-template-columns:230px 1fr 44px;gap:14px;align-items:center;margin-top:12px;font-size:13.5px}
+.track{height:10px;border-radius:4px;background:#EEF1F4;overflow:hidden}.track i{display:block;height:100%;border-radius:4px}
+.tag{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{background:#E3F2EF;color:var(--green-d)}.t-mid{background:#FFF1D6;color:#7A4B00}.t-ko{background:#FBE7E1;color:#8A3218}.t-na{background:#EEF1F4;color:var(--soft)}.t-blue{background:#E4EEFB;color:#1F4E8C}
+table.t{width:100%;border-collapse:collapse}
+table.t th{font-size:12px;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+table.t td{font-size:13.5px;padding:14px;border-bottom:1px solid #EEF1F4;vertical-align:top}
+/* form */
+label{font-size:13px;font-weight:600}
+input,textarea,select{height:46px;padding:0 12px;border:1px solid #C9D0DA;border-radius:10px;font:inherit;font-size:15px;width:100%;background:#fff;color:var(--ink)}
+textarea{height:auto;padding:12px;resize:vertical}
+.field{display:flex;flex-direction:column;gap:6px}
+@media (max-width:640px){.section{padding:56px 0}.links{gap:14px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap nav" style="padding-left:24px;padding-right:24px">
+    <a class="logo" href="#top" aria-label="Amane, accueil">
+      <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#0F6E61"/><path d="M18 8l8 3.5v6.2c0 5-3.4 8.6-8 10.3-4.6-1.7-8-5.3-8-10.3v-6.2z" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 18l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Amane</a>
+    <nav class="links" aria-label="Navigation du site">
+      <a href="#apercu">Produit</a><a href="#referentiels">Référentiels</a><a href="#methode">Méthode</a><a href="#offres">Offres</a>
+      <a class="btn" href="#demo">Demander une démo</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="top">
+  <div class="wrap hero">
+    <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
+      <span class="pill">Programme pilote 2027 ouvert · organisations marocaines</span>
+      <h1>La conformité DNSSI et loi 05-20, enfin pilotée.</h1>
+      <p style="margin:0;font-size:18px;line-height:1.6;color:#C9D2DE;max-width:540px">Amane évalue votre maturité, transforme chaque écart en action suivie et produit des rapports prêts pour l'audit. Installé chez vous ou chez un hébergeur qualifié au Maroc.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="#demo">Demander une démo</a><a class="btn ghost" href="#apercu">Voir le produit</a></div>
+    </div>
+    <div style="flex:1 1 440px;min-width:0;background:var(--bg);border:1px solid #2A3A50;border-radius:16px;padding:20px;color:var(--ink);display:flex;flex-direction:column;gap:14px" aria-label="Aperçu du tableau de bord avec des données de démonstration" role="img">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:'Space Grotesk',sans-serif;font-size:16px">Tableau de bord</b><span style="font-size:12px;color:var(--muted)">Campagne 2027</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="box" style="padding:12px"><span style="font-size:11.5px;color:var(--muted)">Maturité DNSSI</span><b style="display:block;font-family:'Space Grotesk',sans-serif;font-size:24px">57 %</b></div>
+        <div class="box" style="padding:12px"><span style="font-size:11.5px;color:var(--muted)">Actions ouvertes</span><b style="display:block;font-family:'Space Grotesk',sans-serif;font-size:24px">37</b></div>
+        <div class="box" style="padding:12px"><span style="font-size:11.5px;color:var(--muted)">Preuves</span><b style="display:block;font-family:'Space Grotesk',sans-serif;font-size:24px">64</b></div>
+      </div>
+      <div class="box" style="padding:14px" id="heroBars"><b style="font-size:12.5px">Maturité par domaine</b></div>
+      <span style="font-size:11.5px;color:var(--muted)">Illustration avec des données de démonstration</span>
+    </div>
+  </div>
+</section>
+
+<section id="apercu" class="section">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:26px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+      <div style="max-width:640px;display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Aperçu</span><h2>Découvrez Amane en quatre écrans</h2></div>
+      <a class="btn" href="#demo">Voir la démo complète</a>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Écrans du produit" id="tabs"></div>
+    <p id="caption" style="margin:0;font-size:16px;line-height:1.6;color:var(--soft);max-width:760px"></p>
+    <div class="frame">
+      <div class="bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">amane · instance du client</span></div>
+      <div class="viewport" id="viewport" role="img"><div class="scaler" id="scaler"></div></div>
+    </div>
+    <span style="font-size:12.5px;color:var(--muted)">Écrans de la plateforme avec des données de démonstration. Atlas Finance est une organisation fictive.</span>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+    <div style="max-width:720px;display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Pour qui</span><h2>Pour les organisations que la réglementation oblige à agir</h2></div>
+    <div class="grid">
+      <div class="card"><h3 style="font-size:20px">Banques et assurances</h3><p>Cartographie des risques cyber, suivi des exigences de Bank Al-Maghrib et de la loi 05-20, preuves prêtes pour le superviseur.</p></div>
+      <div class="card"><h3 style="font-size:20px">Grandes entreprises et fournisseurs</h3><p>Un programme DNSSI ou ISO 27001 piloté sans grande équipe, et des réponses claires aux exigences de vos clients d'importance vitale.</p></div>
+      <div class="card"><h3 style="font-size:20px">Organismes publics</h3><p>Préparation des contrôles de la DGSSI, suivi des écarts et homologation des systèmes d'information sensibles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+    <div style="max-width:720px;display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Le produit</span><h2>Savoir où vous en êtes, quoi faire ensuite, et le prouver</h2></div>
+    <div class="grid" id="features" style="gap:32px"></div>
+  </div>
+</section>
+
+<section id="referentiels" class="section" style="background:var(--bg)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Référentiels</span><h2>Un effort, plusieurs référentiels</h2><p style="margin:0;font-size:16px;line-height:1.6;color:var(--soft)">Chaque mesure est reliée une seule fois aux exigences de chaque référentiel. Une réponse donnée pour la DNSSI compte aussi pour la loi 05-20 et l'ISO 27001.</p></div>
+    <div id="fw" style="flex:1 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"></div>
+  </div>
+</section>
+
+<section id="methode" class="section">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+    <div style="max-width:720px;display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Méthode</span><h2>Un expert pour démarrer, un outil pour durer</h2></div>
+    <div class="grid">
+      <div class="feat" style="border-top:3px solid var(--green);padding-top:18px;display:flex;flex-direction:column;gap:8px"><b style="font-family:'Space Grotesk',sans-serif;color:var(--green)">01</b><h3 style="font-size:20px">Diagnostic accompagné</h3><p>Un consultant certifié EBIOS Risk Manager et ISO/IEC 27001 mène avec vos équipes l'évaluation DNSSI, et si besoin l'analyse de risques EBIOS RM.</p></div>
+      <div class="feat" style="border-top:3px solid var(--green);padding-top:18px;display:flex;flex-direction:column;gap:8px"><b style="font-family:'Space Grotesk',sans-serif;color:var(--green)">02</b><h3 style="font-size:20px">Plateforme installée chez vous</h3><p>Amane est déployé sur vos serveurs ou chez un hébergeur qualifié au Maroc, avec vos résultats déjà chargés.</p></div>
+      <div class="feat" style="border-top:3px solid var(--green);padding-top:18px;display:flex;flex-direction:column;gap:8px"><b style="font-family:'Space Grotesk',sans-serif;color:var(--green)">03</b><h3 style="font-size:20px">Pilotage continu</h3><p>Vos équipes suivent le plan d'actions, ajoutent les preuves et mesurent leur progression jusqu'au prochain contrôle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section top">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:40px">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow" style="color:#7FC8BC">Souveraineté</span><h2>Vos données restent au Maroc</h2><p style="margin:0;font-size:16px;line-height:1.6;color:#C9D2DE">Les résultats d'une évaluation décrivent vos faiblesses. Ils ne quittent jamais votre périmètre.</p></div>
+    <ul style="flex:1 1 420px;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <li style="padding:18px;border:1px solid #2A3A50;border-radius:12px"><b>Sur site ou cloud qualifié</b><p style="margin:6px 0 0;font-size:14px;color:#C9D2DE">Installation sur vos serveurs ou chez un hébergeur qualifié au Maroc.</p></li>
+      <li style="padding:18px;border:1px solid #2A3A50;border-radius:12px"><b>Aucune IA sur vos données</b><p style="margin:6px 0 0;font-size:14px;color:#C9D2DE">L'édition sur site fonctionne sans intelligence artificielle.</p></li>
+      <li style="padding:18px;border:1px solid #2A3A50;border-radius:12px"><b>Accès protégés</b><p style="margin:6px 0 0;font-size:14px;color:#C9D2DE">Authentification à deux facteurs, rôles et journal de toutes les actions.</p></li>
+      <li style="padding:18px;border:1px solid #2A3A50;border-radius:12px"><b>Chiffrement</b><p style="margin:6px 0 0;font-size:14px;color:#C9D2DE">Données et preuves chiffrées au repos et en transit.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="offres" class="section">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+    <div style="max-width:720px;display:flex;flex-direction:column;gap:12px"><span class="eyebrow">Offres</span><h2>Commencez par un diagnostic, gardez l'outil</h2></div>
+    <div class="grid">
+      <div class="card"><h3 style="font-size:21px">Diagnostic</h3><p>Évaluation DNSSI et loi 05-20, analyse de risques EBIOS RM ou préparation ISO 27001, menées par un consultant sur la plateforme.</p><b style="margin-top:auto;font-size:14px">Forfait sur devis</b></div>
+      <div class="card" style="border:2px solid var(--green)"><span class="tag t-ok" style="align-self:flex-start">Le plus demandé</span><h3 style="font-size:21px">Licence annuelle</h3><p>Amane installé chez vous, mises à jour des référentiels, formation de vos équipes et support inclus.</p><b style="margin-top:auto;font-size:14px">Selon la taille de l'organisation</b></div>
+      <div class="card"><h3 style="font-size:21px">Partenaires</h3><p>Cabinets de conseil et d'audit : utilisez Amane pour mener vos missions auprès de vos propres clients.</p><b style="margin-top:auto;font-size:14px">Nous contacter</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="section" style="background:var(--bg)">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+      <h2>Voyons ensemble où vous en êtes</h2>
+      <p style="margin:0;font-size:16px;line-height:1.6;color:var(--soft)">Une démonstration de 30 minutes, en visio ou dans vos locaux à Casablanca ou Rabat. Les premières organisations rejoignent le programme pilote 2027 à des conditions préférentielles.</p>
+      <div class="box" style="display:flex;flex-direction:column;gap:4px">
+        <b>Écrivez-nous</b>
+        <a id="mailLink" href="#">boutarfaothmane@gmail.com</a>
+      </div>
+    </div>
+    <form id="form" class="box" style="flex:1 1 420px;padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+      <div class="field"><label for="nom">Nom et prénom</label><input id="nom" required autocomplete="name"></div>
+      <div class="field"><label for="org">Organisation</label><input id="org" required autocomplete="organization"></div>
+      <div class="field"><label for="fonction">Fonction</label><input id="fonction" autocomplete="organization-title"></div>
+      <div class="field"><label for="mail">E-mail professionnel</label><input id="mail" type="email" required autocomplete="email"></div>
+      <div class="field" style="grid-column:1/-1"><label for="besoin">Votre besoin</label>
+        <select id="besoin"><option>Évaluation DNSSI et loi 05-20</option><option>Analyse de risques EBIOS RM</option><option>Préparation ISO 27001</option><option>Programme pilote 2027</option><option>Partenariat cabinet</option></select></div>
+      <div class="field" style="grid-column:1/-1"><label for="msg">Message (facultatif)</label><textarea id="msg" rows="3"></textarea></div>
+      <button class="btn" type="submit" style="grid-column:1/-1">Demander une démo</button>
+      <p id="formNote" style="grid-column:1/-1;margin:0;font-size:12.5px;color:var(--muted)" aria-live="polite">Votre messagerie s'ouvre avec la demande pré-remplie. Vos informations ne sont utilisées que pour vous recontacter.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="top">
+  <div class="wrap" style="padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13.5px;color:#9AA8BA">
+    <span>© 2027 Amane · Conformité et gestion des risques cyber</span>
+    <span><a href="#demo" style="color:#9AA8BA">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+const CONTACT_EMAIL = "boutarfaothmane@gmail.com";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col = s => s < 50 ? "#A3401F" : s < 70 ? "#B7791F" : "#0F6E61";
+const domains = [["Politique de sécurité",72],["Organisation de la sécurité",65],["Gestion des actifs",48],["Sécurité des ressources humaines",70],["Sécurité physique et environnementale",81],["Exploitation et communications",55],["Contrôle d'accès",44],["Acquisition, développement, maintenance",39],["Gestion des incidents",52],["Continuité d'activité",41],["Conformité",63]];
+const bar = (name, s, w, extra="") => `<div class="brow" style="grid-template-columns:${w}px 1fr 40px;${extra}"><span>${esc(name)}</span><span class="track"><i style="width:${s}%;background:${col(s)}"></i></span><b style="text-align:right">${s} %</b></div>`;
+
+/* hero mini chart */
+document.getElementById("heroBars").insertAdjacentHTML("beforeend",
+  [["Politique de sécurité",72],["Sécurité physique",81],["Exploitation",55],["Contrôle d'accès",44],["Gestion des incidents",52],["Continuité d'activité",41]].map(([n,s]) => bar(n,s,150,"font-size:12px;margin-top:10px")).join(""));
+
+/* features and frameworks */
+const icons = {check:"M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9",grid:"M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z",list:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",file:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6",down:"M12 3v12M7 10l5 5 5-5M5 21h14",shield:"M12 2l9 4v6c0 5.5-3.8 9.7-9 10-5.2-.3-9-4.5-9-10V6z"};
+const ico = (k, c="#0F6E61", s=22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+document.getElementById("features").innerHTML = [
+  ["check","Évaluation guidée","Un questionnaire DNSSI et loi 05-20 en français clair, que vos équipes remplissent et que votre consultant valide."],
+  ["grid","Score de maturité","Une note par domaine et une vue globale, pour savoir en un coup d'œil où concentrer vos efforts."],
+  ["list","Plan d'actions vivant","Chaque écart devient une action avec un responsable, une échéance et un statut suivis dans le temps."],
+  ["file","Preuves prêtes pour l'audit","Les preuves sont rattachées à chaque exigence et retrouvées en quelques secondes lors d'un contrôle."],
+  ["down","Rapports en un clic","Rapport d'écarts, plan d'actions et déclaration d'applicabilité générés en Word et en PDF."],
+  ["shield","Analyse de risques EBIOS RM","Les cinq ateliers de la méthode de l'ANSSI, reliés à votre évaluation et à votre plan d'actions."]
+].map(([i,t,p]) => `<div class="feat" style="display:flex;flex-direction:column;gap:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--green-l);display:flex;align-items:center;justify-content:center">${ico(i)}</span><h3 style="font-size:19px">${t}</h3><p>${p}</p></div>`).join("");
+document.getElementById("fw").innerHTML = [["DNSSI","Inclus"],["Loi 05-20","Inclus"],["ISO/IEC 27001:2022","Inclus"],["EBIOS Risk Manager","Inclus en 2027"],["Bank Al-Maghrib","Pack bancaire, bientôt"],["Loi 09-08 (CNDP)","Bientôt"]]
+  .map(([n,s]) => `<div class="box" style="padding:16px"><b style="font-size:15.5px">${n}</b><span style="display:block;font-size:13px;color:var(--muted)">${s}</span></div>`).join("");
+
+/* product tour: lightweight copies of the app screens */
+const nav = [["grid","Tableau de bord"],["check","Évaluation DNSSI"],["list","Plan d'actions"],["shield","EBIOS RM"],["file","Rapports"]];
+const shell = (active, body) => `<div class="app"><aside class="sb">
+  <div style="display:flex;align-items:center;gap:10px;padding:0 8px"><svg width="30" height="30" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#0F6E61"/><path d="M18 8l8 3.5v6.2c0 5-3.4 8.6-8 10.3-4.6-1.7-8-5.3-8-10.3v-6.2z" fill="none" stroke="#fff" stroke-width="2"/></svg><b style="font-family:'Space Grotesk',sans-serif;font-size:20px">Amane</b></div>
+  <div class="client"><small>Client</small><b>Atlas Finance (démo)</b><span style="font-size:12px;color:#9AA8BA">Hébergé sur les serveurs du client</span></div>
+  <div style="display:flex;flex-direction:column;gap:4px">${nav.map(([i,l],k) => `<div class="item${k===active?" on":""}">${ico(i,"currentColor",18)}${l}</div>`).join("")}</div>
+  <div style="margin-top:auto;padding:12px 8px;border-top:1px solid #2A3A50"><b style="display:block;font-size:13.5px">Karim Bennani</b><span style="font-size:12px;color:#9AA8BA">RSSI · Atlas Finance</span></div>
+</aside><div class="am">${body}</div></div>`;
+const kpi = (l,v,n,c="") => `<div class="box kpi"><span>${l}</span><b${c?` style="color:${c}"`:""}>${v}</b><span>${n}</span></div>`;
+
+const screens = {
+  dash: () => shell(0, `<div><span class="tag" style="background:#FFF4E0;color:#7A4B00">Données de démonstration</span><h3 style="margin-top:8px">Tableau de bord</h3><p class="sub">Évaluation DNSSI et loi 05-20 · campagne 2027</p></div>
+    <div class="kpis">${kpi("Maturité DNSSI globale","57 %","+9 points depuis janvier")}${kpi("Exigences évaluées","142 / 186","23 en attente de revue")}${kpi("Actions ouvertes","37","9 en retard","#A3401F")}${kpi("Preuves jointes","64","5 expirent dans 30 jours")}</div>
+    <div class="row2"><div class="box" style="flex:3"><b style="font-family:'Space Grotesk',sans-serif;font-size:18px">Maturité par domaine DNSSI</b>${domains.map(([n,s]) => bar(n,s,230)).join("")}</div>
+    <div style="flex:2;display:flex;flex-direction:column;gap:16px"><div class="box"><b style="font-family:'Space Grotesk',sans-serif;font-size:18px">Couverture des référentiels</b>${[["DNSSI",57],["Loi 05-20",61],["ISO/IEC 27001",52]].map(([n,s]) => `<div style="margin-top:12px;display:flex;justify-content:space-between;font-size:13.5px"><span>${n}</span><b>${s} %</b></div><span class="track" style="display:block;height:8px;margin-top:6px"><i style="width:${s}%;background:#0E1B2C"></i></span>`).join("")}</div>
+    <div class="box"><b style="font-family:'Space Grotesk',sans-serif;font-size:18px">Actions prioritaires</b>${[["Mettre en place la revue trimestrielle des droits d'accès","Contrôle d'accès · Élevée · 30 avr. 2027"],["Inventorier et classifier les actifs informationnels","Gestion des actifs · Élevée · 15 mai 2027"],["Formaliser le plan de continuité d'activité","Continuité · Élevée · 31 mai 2027"]].map(([t,m]) => `<div style="padding:10px 0;border-top:1px solid #EEF1F4;margin-top:10px"><div style="font-weight:500">${esc(t)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(m)}</div></div>`).join("")}</div></div></div>`),
+  eval: () => shell(1, `<div><p class="sub" style="margin:0">Évaluation DNSSI › Contrôle d'accès</p><h3 style="margin-top:6px">Revue périodique des droits d'accès</h3></div>
+    <div class="row2"><div class="box" style="flex:1"><b>Domaines</b>${domains.map(([n],k) => `<div style="display:flex;justify-content:space-between;padding:9px 10px;margin-top:2px;border-radius:8px;font-size:13.5px;${k===6?"background:#E7F3F1;font-weight:600;color:#0A5249":""}"><span>${esc(n)}</span></div>`).join("")}</div>
+    <div class="box" style="flex:1.4"><b>Contrôle d'accès · 7 exigences</b>${[["CA-01","Politique de contrôle d'accès formalisée","t-ok","Conforme"],["CA-02","Cycle de vie des comptes utilisateurs","t-mid","Partiel"],["CA-03","Revue périodique des droits d'accès","t-ko","Non conforme"],["CA-04","Gestion des comptes à privilèges","t-mid","Partiel"],["CA-05","Authentification forte des accès distants","t-ok","Conforme"],["CA-06","Mots de passe et secrets","t-na","À évaluer"]].map(([c,t,k,l]) => `<div style="padding:12px;margin-top:8px;border:1px solid #EEF1F4;border-radius:10px"><div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:600;color:var(--muted)">${c}</span><span class="tag ${k}">${l}</span></div><div style="margin-top:6px">${esc(t)}</div></div>`).join("")}</div>
+    <div class="box" style="flex:2;display:flex;flex-direction:column;gap:16px"><span style="font-size:12px;font-weight:600;color:var(--muted)">CA-03 · Exigence DNSSI</span><div style="font-size:16px;font-weight:500">Les droits d'accès des utilisateurs sont-ils revus à intervalles réguliers, et les droits devenus inutiles sont-ils retirés ?</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag t-na">ISO 27001 · A.5.18</span><span class="tag t-na">ISO 27001 · A.8.2</span><span class="tag t-na">Loi 05-20</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${["Conforme","Partiellement conforme","Non conforme","Non applicable"].map((l,k) => `<span style="padding:12px 16px;border-radius:10px;border:${k===2?"2px solid #0E1B2C;background:#0E1B2C;color:#fff;font-weight:600":"1px solid #C9D0DA"}">${l}</span>`).join("")}</div>
+      <div style="padding:12px;border:1px solid #C9D0DA;border-radius:10px;color:var(--soft)">Aucune revue formelle à ce jour. Les droits ne sont pas retirés lors des mutations internes.</div>
+      <div style="padding:16px;border-radius:12px;background:#F2F7F6;border:1px solid #CFE5E1"><b style="color:#0A5249;font-size:13px">Revue du consultant · validée</b><div style="margin-top:6px">Lancer une revue trimestrielle des droits sur les applications critiques.</div></div></div></div>`),
+  actions: () => shell(2, `<div><h3>Plan d'actions</h3><p class="sub">Chaque écart devient une action suivie, avec un responsable et une échéance.</p></div>
+    <div class="kpis">${kpi("Ouvertes","37","")}${kpi("En retard","9","","#A3401F")}${kpi("Priorité élevée","14","")}${kpi("Terminées ce trimestre","12","","#0F6E61")}</div>
+    <div class="box" style="padding:8px 0"><table class="t"><thead><tr><th>Action</th><th>Domaine</th><th>Priorité</th><th>Responsable</th><th>Échéance</th><th>Statut</th></tr></thead><tbody>${[
+      ["Mettre en place la revue trimestrielle des droits d'accès","Contrôle d'accès","Élevée","Karim Bennani","30/04/2027","t-blue","En cours"],
+      ["Déployer l'authentification forte sur les comptes à privilèges","Contrôle d'accès","Élevée","Équipe infrastructure","28/02/2027","t-ko","En retard"],
+      ["Inventorier et classifier les actifs informationnels","Gestion des actifs","Élevée","Salma Idrissi","15/05/2027","t-na","À faire"],
+      ["Formaliser le plan de continuité d'activité","Continuité d'activité","Élevée","Youssef Alaoui","31/05/2027","t-na","À faire"],
+      ["Mettre à jour la procédure de gestion des incidents","Gestion des incidents","Moyenne","Salma Idrissi","05/03/2027","t-ko","En retard"],
+      ["Chiffrer les sauvegardes conservées hors site","Exploitation","Moyenne","Équipe infrastructure","30/06/2027","t-blue","En cours"],
+      ["Sensibiliser les nouveaux arrivants à la sécurité","Ressources humaines","Basse","Ressources humaines","31/01/2027","t-ok","Terminée"]
+    ].map(r => `<tr><td style="font-weight:500">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td><td>${esc(r[3])}</td><td>${r[4]}</td><td><span class="tag ${r[5]}">${r[6]}</span></td></tr>`).join("")}</tbody></table></div>`),
+  report: () => shell(4, `<div><h3>Rapports</h3><p class="sub">Des livrables prêts pour l'audit, générés à partir des données de l'évaluation.</p></div>
+    <div class="row2"><div style="flex:2;display:flex;flex-direction:column;gap:16px"><div class="box"><b>Type de rapport</b>${[["Rapport d'écarts DNSSI et loi 05-20",1],["Rapport EBIOS RM",0],["Déclaration d'applicabilité ISO 27001",0],["Plan d'actions",0]].map(([t,on]) => `<div style="margin-top:8px;padding:12px;border-radius:10px;${on?"border:2px solid #0F6E61;background:#E7F3F1;font-weight:600":"border:1px solid transparent"}">${esc(t)}</div>`).join("")}</div>
+      <div class="box" style="display:flex;gap:10px"><span class="btn" style="flex:1">Exporter en Word</span><span class="btn" style="flex:1;background:#fff;color:var(--ink);border:1px solid #C9D0DA">Exporter en PDF</span></div></div>
+      <div style="flex:3;background:#E9ECF0;border-radius:14px;padding:28px;display:flex;justify-content:center"><div style="width:520px;background:#fff;border:1px solid #D9DEE5;padding:44px;display:flex;flex-direction:column;gap:22px">
+        <div style="display:flex;justify-content:space-between"><b style="font-family:'Space Grotesk',sans-serif">Amane</b><span style="padding:3px 8px;border:1px solid #A3401F;color:#8A3218;font-size:11px;font-weight:700">DIFFUSION RESTREINTE</span></div>
+        <div><span style="font-size:12px;font-weight:600;color:var(--muted)">ATLAS FINANCE (DÉMO)</span><div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;line-height:1.2;margin-top:6px">Rapport d'évaluation DNSSI et loi 05-20</div><span style="font-size:13px;color:var(--muted)">Campagne 2027 · version 1.0</span></div>
+        <div style="height:3px;width:64px;background:#0F6E61"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${[["57 %","maturité DNSSI"],["31","écarts"],["14","actions prioritaires"]].map(([v,l]) => `<div style="padding:12px;background:var(--bg)"><b style="font-family:'Space Grotesk',sans-serif;font-size:22px">${v}</b><div style="font-size:11.5px;color:var(--muted)">${l}</div></div>`).join("")}</div>
+        <div style="font-size:12.5px;color:var(--soft);line-height:1.8">1. Contexte et périmètre<br>2. Résultats par domaine<br>3. Écarts détaillés et preuves<br>4. Plan d'actions</div></div></div></div>`)
+};
+const tabs = [
+  ["dash","Tableau de bord","Votre maturité DNSSI par domaine, la couverture de chaque référentiel et les actions prioritaires, sur un seul écran."],
+  ["eval","Évaluation DNSSI","Vos équipes répondent exigence par exigence, joignent leurs preuves, et votre consultant valide chaque réponse."],
+  ["actions","Plan d'actions","Chaque écart devient une action avec un responsable, une échéance et un statut, filtrable en un clic."],
+  ["report","Rapports","Rapport d'écarts, analyse EBIOS RM ou déclaration d'applicabilité, générés en Word et en PDF."]
+];
+const tabsEl = document.getElementById("tabs"), scaler = document.getElementById("scaler"), viewport = document.getElementById("viewport"), caption = document.getElementById("caption");
+function show(id){
+  const t = tabs.find(x => x[0] === id);
+  scaler.innerHTML = screens[id]();
+  caption.textContent = t[2];
+  viewport.setAttribute("aria-label", "Écran " + t[1] + " avec des données de démonstration");
+  tabsEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id ? "true" : "false"));
+}
+tabsEl.innerHTML = tabs.map(([id,l]) => `<button class="tab" role="tab" data-id="${id}" aria-selected="false">${l}</button>`).join("");
+tabsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.id); });
+function fit(){ const s = viewport.clientWidth / 1440; scaler.style.transform = `scale(${s})`; viewport.style.height = Math.round(Math.min(600, 760 * s)) + "px"; }
+new ResizeObserver(fit).observe(viewport);
+show("dash"); fit();
+
+/* contact */
+const mailLink = document.getElementById("mailLink");
+mailLink.textContent = CONTACT_EMAIL; mailLink.href = "mailto:" + CONTACT_EMAIL;
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const body = `Nom : ${v("nom")}\nOrganisation : ${v("org")}\nFonction : ${v("fonction")}\nE-mail : ${v("mail")}\nBesoin : ${v("besoin")}\n\n${v("msg")}`;
+  try { window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande de démo Amane · " + v("org"))}&body=${encodeURIComponent(body)}`; } catch (err) {}
+  document.getElementById("formNote").textContent = "Si votre messagerie ne s'est pas ouverte, écrivez-nous directement à " + CONTACT_EMAIL + " en indiquant votre organisation et votre besoin.";
+});
+</script>
+</body>
+</html>
