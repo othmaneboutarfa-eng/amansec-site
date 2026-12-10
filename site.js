@@ -26,7 +26,7 @@ const fwEl=document.getElementById("fw"); if (fwEl) fwEl.innerHTML = [["ISO/IEC 
 /* product tour: lightweight copies of the app screens */
 const nav = [["grid","Tableau de bord"],["check","Évaluation DNSSI"],["list","Plan d'actions"],["shield","EBIOS RM"],["file","Rapports"]];
 const shell = (active, body) => `<div class="app"><aside class="sb">
-  <div style="display:flex;align-items:center;gap:10px;padding:0 8px"><svg width="30" height="30" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#0F6E61"/><path d="M18 8l8 3.5v6.2c0 5-3.4 8.6-8 10.3-4.6-1.7-8-5.3-8-10.3v-6.2z" fill="none" stroke="#fff" stroke-width="2"/></svg><b style="font-family:'Space Grotesk',sans-serif;font-size:20px">AmanSec</b></div>
+  <div style="display:flex;align-items:center;gap:10px;padding:0 8px"><img src="logo.svg" width="30" height="30" alt=""><b style="font-family:'Space Grotesk',sans-serif;font-size:20px">AmanSec</b></div>
   <div class="client"><small>Client</small><b>Atlas Finance (démo)</b><span style="font-size:12px;color:#9AA8BA">Hébergé sur les serveurs du client</span></div>
   <div style="display:flex;flex-direction:column;gap:4px">${nav.map(([i,l],k) => `<div class="item${k===active?" on":""}">${ico(i,"currentColor",18)}${l}</div>`).join("")}</div>
   <div style="margin-top:auto;padding:12px 8px;border-top:1px solid #2A3A50"><b style="display:block;font-size:13.5px">Karim Bennani</b><span style="font-size:12px;color:#9AA8BA">RSSI · Atlas Finance</span></div>

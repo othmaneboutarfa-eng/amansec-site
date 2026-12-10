@@ -21,8 +21,6 @@ header.top{background-image:none;border-bottom:1px solid var(--line);background-
 footer.top{background-image:none;border-top:1px solid var(--line)}
 
 .logo{color:var(--ink)}
-.logo svg rect{fill:#0B1411;stroke:var(--green);stroke-width:1.2}
-.logo svg path{stroke:var(--green)}
 .links a,.ddb{color:var(--soft)}.links a:hover,.ddb:hover{color:var(--ink)}
 .links a.active,.ddb.active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
 
@@ -105,11 +103,11 @@ body.v-center .hero .preview::before{display:none}
 @media (prefers-reduced-motion:reduce){.lock3d,.lock-halo::after{animation:none}}
 
 /* Scène 3D du cadenas */
-.lock-stage{position:relative;width:min(1200px,100%);height:520px;display:grid;place-items:center;margin:-10px 0 -20px}
+.lock-stage{position:relative;width:min(1200px,100%);height:270px;display:grid;place-items:center;margin:-10px 0 -20px}
 .lock-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 .lock-stage.is-3d .lock-halo{display:none}
 .lock-stage::before{content:"";position:absolute;inset:8% 14%;border-radius:50%;background:radial-gradient(circle,rgba(91,228,155,.20),transparent 62%);pointer-events:none}
-@media (max-width:640px){.lock-stage{height:320px}}
+@media (max-width:640px){.lock-stage{height:220px}}
 
 body{overflow-x:hidden}
 .lock-stage.is-3d{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%)}
