@@ -23,7 +23,8 @@ if (host && supportsWebGL()) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, W() / H(), 0.1, 100);
-  camera.position.set(0, 0.9, 10);
+  const fit = () => { camera.aspect = W() / H(); camera.position.set(0, 0.6, Math.max(11.5, 19.5 / camera.aspect)); camera.updateProjectionMatrix(); };
+  fit();
 
   // Lumières : ambiance verte, lumière clé blanche, contre-jour vert néon
   scene.add(new THREE.HemisphereLight(0xbfffe0, 0x020806, 0.6));
@@ -98,10 +99,10 @@ if (host && supportsWebGL()) {
   const rings = new THREE.Group(); scene.add(rings);
   const ringMat = o => new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: o, side: THREE.DoubleSide });
   const r1 = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.012, 8, 160), ringMat(0.7)); r1.rotation.x = Math.PI / 2.3; rings.add(r1);
-  const r2 = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.008, 8, 160), ringMat(0.35)); r2.rotation.set(Math.PI / 1.8, 0.5, 0); rings.add(r2);
+  const r2 = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.008, 8, 160), ringMat(0.35)); r2.rotation.set(Math.PI / 1.8, 0.5, 0); /* r2 retiré */
   const dotGeo = new THREE.SphereGeometry(0.06, 16, 16), dotMat = new THREE.MeshBasicMaterial({ color: 0xb8ffd9 });
   const sat1 = new THREE.Mesh(dotGeo, dotMat), sat2 = new THREE.Mesh(dotGeo, dotMat);
-  r1.add(sat1); r2.add(sat2);
+  r1.add(sat1);
 
   const floor = new THREE.Mesh(new THREE.RingGeometry(1.6, 2.4, 96, 1), ringMat(0.12));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -1.75; scene.add(floor);
@@ -121,11 +122,60 @@ if (host && supportsWebGL()) {
   const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: GREEN, size: 0.035, transparent: true, opacity: 0.8 }));
   scene.add(particles);
 
+  // ===== Bouclier cyber : prisme hexagonal en fil de fer + hexagones lumineux =====
+  const shield = new THREE.Group(); scene.add(shield);
+  const hexPts = (rad, z) => Array.from({ length: 7 }, (_, i) => { const a = Math.PI / 6 + i * Math.PI / 3; return new THREE.Vector3(Math.cos(a) * rad, Math.sin(a) * rad, z); });
+  const lineMat = (o, c = GREEN) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: o });
+  const front = hexPts(2.35, 0.9), back = hexPts(2.35, -0.9);
+  shield.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(front), lineMat(0.75)));
+  shield.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(back), lineMat(0.3)));
+  const struts = []; for (let i = 0; i < 6; i++) struts.push(front[i], back[i]);
+  shield.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(struts), lineMat(0.25)));
+  const inner = new THREE.Line(new THREE.BufferGeometry().setFromPoints(hexPts(2.05, 0.9)), lineMat(0.35)); shield.add(inner);
+  // coins de l'hexagone : petites balises
+  const tickMat = new THREE.MeshBasicMaterial({ color: 0xb8ffd9 });
+  front.slice(0, 6).forEach(v => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.09), tickMat); m.position.copy(v); shield.add(m); });
+  shield.position.y = 0.05;
+
+  // Texture de halo (dégradé radial) pour les ampoules et les impulsions
+  const haloTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(220,255,236,1)"); gr.addColorStop(0.25, "rgba(91,228,155,.85)"); gr.addColorStop(1, "rgba(91,228,155,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const halo = (size, o = 1) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, transparent: true, opacity: o, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.set(size, size, 1); return sp; };
+
+  // ===== Réseau : pistes de circuit vers des « ampoules » =====
+  const net = new THREE.Group(); scene.add(net);
+  // [côté, y de départ, coude x, y d'arrivée, x d'arrivée, z]
+  const routes = [
+    [-1, 0.9, -2.9, 1.9, -4.6, -0.6], [-1, 0.0, -3.1, 0.3, -5.2, -0.8], [-1, -0.9, -2.8, -1.4, -4.4, -0.4],
+    [-1, 1.6, -2.0, 2.6, -3.0, -1.2],
+    [1, 0.9, 2.9, 1.9, 4.6, -0.6], [1, 0.0, 3.1, -0.2, 5.2, -0.8], [1, -0.9, 2.8, -1.5, 4.4, -0.4],
+    [1, 1.6, 2.0, 2.6, 3.0, -1.2],
+  ];
+  const links = [], bulbs = [];
+  routes.forEach(([side, y0, kx, y1, ex, z], i) => {
+    const sx = side * 2.35;
+    const pts = [new THREE.Vector3(sx, y0, z * 0.2), new THREE.Vector3(kx - side * 0.35, y0, z * 0.6), new THREE.Vector3(kx, y1, z), new THREE.Vector3(ex, y1, z)];
+    const curve = new THREE.CurvePath(); for (let k = 0; k < pts.length - 1; k++) curve.add(new THREE.LineCurve3(pts[k], pts[k + 1]));
+    net.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat(0.55)));
+    // point de soudure au départ
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(0.06, 16), new THREE.MeshBasicMaterial({ color: GREEN })); pad.position.copy(pts[0]); net.add(pad);
+    // ampoule : verre + filament + halo
+    const bulb = new THREE.Group(); bulb.position.copy(pts[3]);
+    const glass = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 24), new THREE.MeshPhysicalMaterial({ color: 0x9dffc8, emissive: GREEN, emissiveIntensity: 1.2, transparent: true, opacity: 0.9, roughness: 0.1 }));
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0x9fb8ac, metalness: 1, roughness: 0.3 }));
+    base.rotation.z = side * Math.PI / 2; base.position.x = -side * 0.2;
+    const h = halo(1.3, 0.9);
+    bulb.add(glass, base, h); net.add(bulb);
+    bulbs.push({ glass, h, phase: i * 0.9 });
+    // impulsion de données qui court le long de la piste
+    const pulse = halo(0.35); net.add(pulse);
+    links.push({ curve, pulse, speed: 0.22 + (i % 3) * 0.07, offset: i * 0.37 });
+  });
+
   // Inclinaison suivant la souris
   let tx = 0, ty = 0;
   addEventListener("pointermove", e => { tx = (e.clientX / innerWidth - 0.5) * 0.5; ty = (e.clientY / innerHeight - 0.5) * 0.3; });
 
-  addEventListener("resize", () => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); });
+  addEventListener("resize", () => { renderer.setSize(W(), H()); fit(); });
 
   const clock = new THREE.Clock();
   const pose = t => {
@@ -134,8 +184,12 @@ if (host && supportsWebGL()) {
     lock.position.y = Math.sin(t * 1.1) * 0.08;
     rings.rotation.y = t * 0.25;
     sat1.position.set(Math.cos(t * 1.2) * 2.6, Math.sin(t * 1.2) * 2.6, 0);
-    sat2.position.set(Math.cos(-t * 0.8) * 3.0, Math.sin(-t * 0.8) * 3.0, 0);
     particles.rotation.y = -t * 0.06;
+    shield.rotation.y = Math.sin(t * 0.3) * 0.25 + tx * 0.6; shield.rotation.x = ty * 0.6;
+    inner.rotation.z = t * 0.2;
+    net.rotation.y = tx * 0.35; net.rotation.x = ty * 0.4;
+    links.forEach(l => { const u = (t * l.speed + l.offset) % 1; l.pulse.position.copy(l.curve.getPointAt(u)); l.pulse.material.opacity = Math.sin(u * Math.PI); });
+    bulbs.forEach(b => { const k = 0.55 + 0.45 * Math.max(0, Math.sin(t * 1.6 + b.phase)); b.h.material.opacity = k; b.glass.material.emissiveIntensity = 0.5 + k * 1.2; });
     scan.position.y = -1.75 + ((t * 0.6) % 3.8);
     scan.material.opacity = 0.5 * (1 - ((t * 0.6) % 3.8) / 3.8);
     const pulse = 0.75 + Math.sin(t * 2.4) * 0.25;
