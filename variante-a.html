@@ -33,7 +33,7 @@
 <section id="top" class="top">
   <div class="wrap hero">
     <div style="flex:1 1 440px;display:flex;flex-direction:column;gap:22px">
-      <div class="lock-halo" aria-hidden="true"><svg class="lock3d" viewBox="0 0 220 250">
+      <div id="lock3d" class="lock-stage" aria-hidden="true"><div class="lock-halo"><svg class="lock3d" viewBox="0 0 220 250">
 <defs>
 <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#2E7D57"/><stop offset=".35" stop-color="#B8FFD9"/><stop offset=".55" stop-color="#5BE49B"/><stop offset="1" stop-color="#1F5C40"/></linearGradient>
 <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DF0B4"/><stop offset=".45" stop-color="#2FBF77"/><stop offset="1" stop-color="#0E4A30"/></linearGradient>
@@ -54,7 +54,7 @@
 <path d="M103 168h14l-3 32h-8z" fill="url(#kh)"/>
 <circle cx="110" cy="160" r="17" fill="none" stroke="#5BE49B" stroke-opacity=".6"/>
 <circle cx="110" cy="160" r="6" fill="#5BE49B" opacity=".9"><animate attributeName="opacity" values=".9;.35;.9" dur="2.6s" repeatCount="indefinite"/></circle>
-</svg></div>
+</svg></div></div>
       <span class="pill">Programme pilote 2027 ouvert · ISO 27001 · DNSSI · loi 05-20</span>
       <h1>De la conformité DNSSI à la <span class="hl">certification ISO 27001</span>.</h1>
       <p style="margin:0;font-size:18px;line-height:1.6;color:#C9D2DE;max-width:540px">AmanSec vous prépare à la certification ISO 27001 et à la conformité DNSSI et loi 05-20 : évaluation, plan d'actions, déclaration d'applicabilité et preuves prêtes pour l'auditeur. Installé chez vous ou chez un hébergeur qualifié au Maroc.</p>
@@ -97,5 +97,6 @@
   </div>
 </footer>
 <script src="site.js"></script>
+<script type="module" src="lock3d.js"></script>
 </body>
 </html>
