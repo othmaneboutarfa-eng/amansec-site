@@ -105,10 +105,12 @@ body.v-center .hero .preview::before{display:none}
 @media (prefers-reduced-motion:reduce){.lock3d,.lock-halo::after{animation:none}}
 
 /* Scène 3D du cadenas */
-.lock-stage{position:relative;width:min(1100px,100%);height:460px;display:grid;place-items:center;margin:-10px 0 -20px}
+.lock-stage{position:relative;width:min(1200px,100%);height:520px;display:grid;place-items:center;margin:-10px 0 -20px}
 .lock-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 .lock-stage.is-3d .lock-halo{display:none}
 .lock-stage::before{content:"";position:absolute;inset:8% 14%;border-radius:50%;background:radial-gradient(circle,rgba(91,228,155,.20),transparent 62%);pointer-events:none}
 @media (max-width:640px){.lock-stage{height:320px}}
 
 body{overflow-x:hidden}
+.lock-stage.is-3d{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 55%,transparent 100%)}
+.lock-stage.is-3d::before{display:none}
