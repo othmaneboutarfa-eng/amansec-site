@@ -1,7 +1,7 @@
 {
 const CONTACT_EMAIL = "boutarfaothmane@gmail.com";
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const col = s => s < 50 ? "#A3401F" : s < 70 ? "#B7791F" : "#0F6E61";
+const col = s => s < 50 ? "var(--c-low,#A3401F)" : s < 70 ? "var(--c-mid,#B7791F)" : "var(--c-ok,#0F6E61)";
 const domains = [["Politique de sécurité",72],["Organisation de la sécurité",65],["Gestion des actifs",48],["Sécurité des ressources humaines",70],["Sécurité physique et environnementale",81],["Exploitation et communications",55],["Contrôle d'accès",44],["Acquisition, développement, maintenance",39],["Gestion des incidents",52],["Continuité d'activité",41],["Conformité",63]];
 const bar = (name, s, w, extra="") => `<div class="brow" style="grid-template-columns:${w}px 1fr 40px;${extra}"><span>${esc(name)}</span><span class="track"><i style="width:${s}%;background:${col(s)}"></i></span><b style="text-align:right">${s} %</b></div>`;
 

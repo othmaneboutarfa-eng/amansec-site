@@ -1,0 +1,79 @@
+/* Thème « cyber » : fond noir, vert clair, motif de cadenas. Chargé après style.css. */
+:root{
+  --ink:#E8F1EC;--muted:#8FA39A;--soft:#A9BBB2;--line:#1E2B27;--bg:#070B0A;
+  --green:#5BE49B;--green-d:#3CC47D;--green-l:rgba(91,228,155,.10);
+  --panel:#0D1412;--panel-2:#111A17;--glow:rgba(91,228,155,.35);
+  --c-ok:#5BE49B;--c-mid:#F2C14E;--c-low:#FF6B5A;
+}
+body{background:var(--bg);color:var(--ink)}
+a{color:var(--green)}a:hover{color:#9CF2C4}
+
+/* Fond : grille fine + cadenas discrets */
+.top{
+  background-color:#050807;color:var(--ink);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%235BE49B' stroke-opacity='.09' stroke-width='1.4'%3E%3Crect x='18' y='30' width='20' height='16' rx='3'/%3E%3Cpath d='M22 30v-5a6 6 0 0 1 12 0v5'/%3E%3Ccircle cx='28' cy='38' r='1.6'/%3E%3Crect x='78' y='84' width='16' height='13' rx='2.5'/%3E%3Cpath d='M81 84v-4a5 5 0 0 1 10 0v4'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(rgba(91,228,155,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(91,228,155,.045) 1px,transparent 1px);
+  background-size:120px 120px,40px 40px,40px 40px;
+}
+header.top{background-image:none;border-bottom:1px solid var(--line);background-color:rgba(5,8,7,.92)}
+footer.top{background-image:none;border-top:1px solid var(--line)}
+
+.logo{color:var(--ink)}
+.logo svg rect{fill:#0B1411;stroke:var(--green);stroke-width:1.2}
+.logo svg path{stroke:var(--green)}
+.links a,.ddb{color:var(--soft)}.links a:hover,.ddb:hover{color:var(--ink)}
+.links a.active,.ddb.active{color:var(--ink);box-shadow:inset 0 -2px 0 var(--green)}
+
+.btn{background:var(--green);color:#04130B;font-weight:700;box-shadow:0 0 0 1px rgba(91,228,155,.4),0 8px 28px -10px var(--glow)}
+.btn:hover{background:#7DEDB2;color:#04130B}
+.links .btn{color:#04130B}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #2A3B35;box-shadow:none}
+.btn.ghost:hover{border-color:var(--green);color:var(--green)}
+
+.pill{border-color:rgba(91,228,155,.35);color:var(--green);background:rgba(91,228,155,.06);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12.5px}
+.pill::before{content:"● ";color:var(--green)}
+.eyebrow{color:var(--green);font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.5px}
+.eyebrow::before{content:"> "}
+.hero h1{color:#F3FAF6}
+.hero h1 .hl{color:var(--green);text-shadow:0 0 28px var(--glow)}
+.hero p{color:var(--soft)!important}
+
+/* Grand cadenas lumineux derrière l'aperçu */
+.hero{position:relative}
+.hero .preview{position:relative}
+.hero .preview::before{content:"";position:absolute;inset:-96px -56px auto auto;width:190px;height:220px;z-index:0;opacity:.55;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cg fill='none' stroke='%235BE49B' stroke-width='3'%3E%3Cpath d='M30 62V42a30 30 0 0 1 60 0v20' stroke-opacity='.55'/%3E%3Crect x='14' y='62' width='92' height='70' rx='12' stroke-opacity='.55'/%3E%3Ccircle cx='60' cy='92' r='9' stroke-opacity='.8'/%3E%3Cpath d='M60 101v14' stroke-opacity='.8'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+  filter:drop-shadow(0 0 18px rgba(91,228,155,.45))}
+
+/* Panneaux, cartes et aperçu du tableau de bord */
+.card,.steps li{background:var(--panel);border-color:var(--line);transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:rgba(91,228,155,.45);box-shadow:0 0 0 1px rgba(91,228,155,.15),0 16px 40px -20px var(--glow)}
+.card h3{color:#F3FAF6}
+.card p,.feat p{color:var(--soft)}
+.teasers a:hover h3{color:var(--green)}
+.box{background:var(--panel-2);border-color:var(--line);color:var(--ink)}
+.track{background:#1A2622}
+.section[style*="background:var(--bg)"]{background:#0A100E!important}
+.cta{background:linear-gradient(120deg,#0B1A13,#0E2A1D);border-top:1px solid rgba(91,228,155,.25);border-bottom:1px solid rgba(91,228,155,.25)}
+.cta h2{color:#F3FAF6}.cta p{color:var(--soft)!important}
+.cta .btn{background:var(--green);color:#04130B}.cta .btn:hover{background:#7DEDB2;color:#04130B}
+
+/* Menu déroulant */
+.menu{background:var(--panel);border-color:var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.menu .mi,.links .menu a.mi,.links .menu a.mi:hover{color:var(--ink)}
+.menu a.mi:hover,.menu a.mi[aria-current]{background:rgba(91,228,155,.08)}
+.menu .mi span{color:var(--muted)}
+.menu .soon em{background:#1A2622;color:var(--soft)}
+.menu .all{border-color:var(--line)}
+
+/* Badges de confiance sous le titre */
+.trust{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{flex:none}
+
+input,textarea,select{background:var(--panel);border-color:#2A3B35;color:var(--ink)}
+footer.top span,footer.top a{color:var(--muted)!important}
+.hero .preview>*{position:relative;z-index:1}
+.hero .preview::after{content:"";position:absolute;inset:0;border-radius:16px;background:#0A100E;z-index:0}
